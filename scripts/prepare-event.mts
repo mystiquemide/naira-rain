@@ -1,11 +1,12 @@
 // Creates an event on a running deployment and hands it the capped session plus a Textile
-// proof of control. Usage: tsx scripts/prepare-event.mts <base url> <vendor wallet>
+// proof of control. Usage: tsx scripts/prepare-event.mts <base url> <vendor wallet> [DJ naira] [MC naira]
 import { readFileSync } from "node:fs";
 import { keccak256, toHex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 
 async function main() {
   const [base, vendorWallet] = [process.argv[2], process.argv[3]];
+  const [dj, mc] = [Number(process.argv[4] ?? 1500), Number(process.argv[5] ?? 1000)];
   const admin = { authorization: `Bearer ${process.env.ADMIN_TOKEN}`, "content-type": "application/json" };
   const account = privateKeyToAccount(process.env.AGENT_OPERATOR_PRIVATE_KEY as `0x${string}`);
 
@@ -19,8 +20,8 @@ async function main() {
       wallet: account.address,
       nairaSharePct: 60,
       vendors: [
-        { name: "DJ Jazzy", role: "DJ", wallet: vendorWallet, amountNgn: 1500 },
-        { name: "MC Bola", role: "MC", wallet: vendorWallet, amountNgn: 1000 },
+        { name: "DJ Jazzy", role: "DJ", wallet: vendorWallet, amountNgn: dj },
+        { name: "MC Bola", role: "MC", wallet: vendorWallet, amountNgn: mc },
       ],
     }),
   });
