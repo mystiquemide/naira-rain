@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { StatusScreen } from "@/components/Status";
 import { addressUrl, txUrl } from "@/lib/chain";
-import { copy, naira, usdFrom } from "@/lib/copy";
+import { copy, naira, tidy, usdFrom, when } from "@/lib/copy";
 
 type View = {
   agent: { id: string; wallet: string; name: string; registry: string };
@@ -65,27 +65,27 @@ export default function AgentPage() {
             <tr>
               <th className="py-2 pr-4 font-medium">When</th>
               <th className="py-2 pr-4 font-medium">What</th>
-              <th className="py-2 pr-4 font-medium">Event</th>
-              <th className="py-2 pr-4 font-medium">Tag</th>
+              <th className="hidden py-2 pr-4 font-medium sm:table-cell">Event</th>
+              <th className="py-2 pr-3 font-medium">Tag</th>
               <th className="py-2 font-medium">Transaction</th>
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 && (
               <tr>
-                <td colSpan={5} className="py-6 text-white/70">
+                <td colSpan={4} className="py-6 text-white/70">
                   {copy.proofEmpty}
                 </td>
               </tr>
             )}
             {rows.map((r) => (
               <tr key={r.id} className="border-t border-white/10">
-                <td className="py-2 pr-4 text-white/80">{new Date(r.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</td>
+                <td className="py-2 pr-4 text-white/80">{when(r.createdAt)}</td>
                 <td className="py-2 pr-4">
-                  {KIND[r.kind] ?? r.kind}: <span className="text-white/80">{r.detail}</span>
+                  {KIND[r.kind] ?? r.kind}: <span className="text-white/80">{tidy(r.detail)}</span>
                 </td>
-                <td className="py-2 pr-4 text-white/80">{r.eventName}</td>
-                <td className="py-2 pr-4">{r.tagged ? "✓ Tagged" : "Not tagged"}</td>
+                <td className="hidden py-2 pr-4 text-white/80 sm:table-cell">{r.eventName}</td>
+                <td className="py-2 pr-3">{r.tagged ? "✓" : "No"}</td>
                 <td className="py-2">
                   <a className="underline" href={txUrl(r.txHash)} target="_blank" rel="noreferrer">
                     {r.txHash.slice(0, 8)}...

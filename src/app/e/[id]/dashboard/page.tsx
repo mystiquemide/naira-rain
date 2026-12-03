@@ -1,6 +1,6 @@
 "use client";
 import { StatusScreen } from "@/components/Status";
-import { copy } from "@/lib/copy";
+import { copy, tidy, when } from "@/lib/copy";
 import { use, useEffect, useState } from "react";
 import { Qr } from "@/components/Qr";
 import { naira, short, useEvent, usd } from "@/components/useEvent";
@@ -48,7 +48,7 @@ export default function Dashboard({ params }: { params: Promise<{ id: string }> 
       ? copy.sessionRevoked
       : expired
         ? "Expired"
-        : `Active until ${new Date(data.session.expiry * 1000).toUTCString()}`;
+        : `Active until ${when(data.session.expiry * 1000)}`;
 
   return (
     <main className="mx-auto max-w-5xl px-5 py-8">
@@ -132,7 +132,7 @@ export default function Dashboard({ params }: { params: Promise<{ id: string }> 
                   <span className={r.status === "ok" ? "text-emerald-300" : "text-amber-200"}>
                     {r.kind} {r.status}
                   </span>{" "}
-                  <span className="text-white/70">{r.detail.slice(0, 90)}</span>
+                  <span className="text-white/70">{tidy(r.detail).slice(0, 90)}</span>
                 </li>
               ))}
             </ul>

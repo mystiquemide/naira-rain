@@ -54,3 +54,13 @@ export function explainWalletError(e: unknown): { kind: WalletProblem; message: 
   }
   return { kind: "other", message: "That didn't go through and nothing was taken. Try again in a moment." };
 }
+
+/** Older log lines were written with raw units. Show them in plain money. */
+export function tidy(detail: string) {
+  return detail
+    .replace(/Sold (\d+) atomic USD₮ for (\d+) atomic cNGN/, (_, a, b) => `Sold ${usdFrom(a)} USD₮ for ${nairaFrom(b)} cNGN`)
+    .replace(/\bN(\d[\d,]*)\b/g, (_, n) => naira(Number(n.replace(/,/g, ""))));
+}
+
+export const when = (s: string | number | Date) =>
+  new Date(s).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";

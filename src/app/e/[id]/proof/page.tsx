@@ -1,7 +1,7 @@
 "use client";
 import { use } from "react";
 import { StatusScreen } from "@/components/Status";
-import { copy } from "@/lib/copy";
+import { copy, tidy } from "@/lib/copy";
 import { addressUrl, txUrl } from "@/lib/chain";
 import { naira, short, useEvent } from "@/components/useEvent";
 
@@ -29,7 +29,7 @@ export default function Proof({ params }: { params: Promise<{ id: string }> }) {
           {data.runs.map((r) => (
             <li key={r.id} className="rounded-xl bg-white/10 px-4 py-3">
               <p><span className="font-semibold capitalize">{r.kind.replace("_", " ")}</span> <span className={r.status === "ok" ? "text-emerald-300" : "text-amber-200"}>{r.status}</span></p>
-              <p className="text-sm text-white/70">{r.detail}</p>
+              <p className="text-sm text-white/70">{tidy(r.detail)}</p>
               {r.txHash && <a className="text-sm underline" href={txUrl(r.txHash)} target="_blank" rel="noreferrer">{short(r.txHash)}</a>}
             </li>
           ))}
