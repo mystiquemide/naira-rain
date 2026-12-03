@@ -3,6 +3,7 @@ import { StatusScreen } from "@/components/Status";
 import { copy, tidy, when } from "@/lib/copy";
 import { use, useEffect, useState } from "react";
 import { Qr } from "@/components/Qr";
+import { useRoutes } from "@/components/useRoutes";
 import { Chip, Eyebrow, Page, Stat, btn, row } from "@/components/ui";
 import { naira, short, useEvent, usd } from "@/components/useEvent";
 import { addressUrl, txUrl } from "@/lib/chain";
@@ -10,6 +11,7 @@ import { addressUrl, txUrl } from "@/lib/chain";
 export default function Dashboard({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { data, error } = useEvent(id, 3000);
+  const routes = useRoutes(id);
   const [token, setToken] = useState("");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
@@ -37,7 +39,7 @@ export default function Dashboard({ params }: { params: Promise<{ id: string }> 
 
   if (!data) return error ? <StatusScreen message={error} /> : <StatusScreen message={copy.loading} loading />;
 
-  const link = `${origin}/e/${id}`;
+  const link = `${origin}${routes.spray}`;
   const sprayedUsd = Number(data.totals.usdt) / 1e6;
   const toNaira = (sprayedUsd * data.event.nairaSharePct) / 100;
   const owed = data.vendors.reduce((s, v) => s + v.amountNgn, 0);
@@ -129,7 +131,7 @@ export default function Dashboard({ params }: { params: Promise<{ id: string }> 
                 {short(data.event.wallet)}
               </a>{" "}
               ·{" "}
-              <a className="underline" href={`/e/${id}/proof`}>
+              <a className="underline" href={routes.proof}>
                 Full agent log
               </a>
             </p>
@@ -155,7 +157,7 @@ export default function Dashboard({ params }: { params: Promise<{ id: string }> 
           )}
           <p className="mt-3 break-all font-mono text-xs text-steel">{link}</p>
           <p className="mt-3 text-sm">
-            <a className="font-semibold underline" href={`/e/${id}/board`}>
+            <a className="font-semibold underline" href={routes.board}>
               Open the live board
             </a>
           </p>

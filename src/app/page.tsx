@@ -1,3 +1,4 @@
+import { Footer } from "@/components/Footer";
 import { Rail } from "@/components/Rail";
 import { Eyebrow, btn, btnOutline, btnSm } from "@/components/ui";
 
@@ -79,6 +80,7 @@ export default function Home() {
           </ul>
         </div>
       </section>
+      <Footer />
     </>
   );
 }

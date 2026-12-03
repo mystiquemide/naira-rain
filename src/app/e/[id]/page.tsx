@@ -8,6 +8,7 @@ import { CELO_CHAIN_ID, TOKENS, txUrl } from "@/lib/chain";
 import { copy, explainWalletError, lowFunds, naira, usdFrom } from "@/lib/copy";
 import { usdtForNaira } from "@/lib/money";
 import { useEvent } from "@/components/useEvent";
+import { useRoutes } from "@/components/useRoutes";
 import { Eyebrow, Page, btn } from "@/components/ui";
 
 const PRESETS = [500, 1000, 2000, 5000, 10000];
@@ -17,6 +18,7 @@ type State = "idle" | "sending" | "done" | "failed";
 export default function Spray({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { data, error } = useEvent(id);
+  const routes = useRoutes(id);
   const [rate, setRate] = useState<bigint | null>(null);
   const [rateFailed, setRateFailed] = useState(false);
   const [amount, setAmount] = useState(1000);
@@ -97,7 +99,7 @@ export default function Spray({ params }: { params: Promise<{ id: string }> }) {
       <Page narrow>
         <Eyebrow>{data.event.name}</Eyebrow>
         <h1 className="mt-2 font-display text-4xl font-[450] leading-tight">{copy.ended}</h1>
-        <a className={`${btn} mt-6`} href={`/e/${id}/proof`}>
+        <a className={`${btn} mt-6`} href={routes.proof}>
           See the proof
         </a>
       </Page>
@@ -187,11 +189,11 @@ export default function Spray({ params }: { params: Promise<{ id: string }> }) {
         </div>
       )}
       <p className="mt-10 border-t border-rule pt-4 text-sm text-steel">
-        <a href={`/e/${id}/board`} className="underline">
+        <a href={routes.board} className="underline">
           Live board
         </a>
         {" · "}
-        <a href={`/e/${id}/proof`} className="underline">
+        <a href={routes.proof} className="underline">
           Proof
         </a>
       </p>
