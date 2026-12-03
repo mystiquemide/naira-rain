@@ -86,7 +86,7 @@ Agent wallet: [0xE04De30EBb6fb4C6Dc22F6EF58Ee0e8Dd14EFa98](https://celoscan.io/a
 ## Run locally
 
 ```bash
-git clone https://github.com/mystiquemide/celo-agent-hack && cd celo-agent-hack
+git clone https://github.com/mystiquemide/naira-rain && cd naira-rain
 pnpm install
 cp .env.example .env   # add your own keys, see the comments inside
 pnpm test && pnpm build
