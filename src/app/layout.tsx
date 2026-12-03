@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 The agent
               </a>
               {process.env.DEMO_EVENT_ID && (
-                <a href={`/e/${process.env.DEMO_EVENT_ID}`} className={`${btnSm} hidden sm:inline-flex`}>
+                <a href="/spray" className={`${btnSm} hidden sm:inline-flex`}>
                   Try the demo
                 </a>
               )}

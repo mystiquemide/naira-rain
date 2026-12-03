@@ -22,10 +22,10 @@ export default function Home() {
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             {demo ? (
               <>
-                <a className={btn} href={`/e/${demo}`}>
+                <a className={btn} href="/spray">
                   Spray at the demo
                 </a>
-                <a className={btnOutline} href={`/e/${demo}/board`}>
+                <a className={btnOutline} href="/board">
                   Live board
                 </a>
               </>
