@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.28.0",
   "description": "Spray dollars at Nigerian parties. The celebrant gets naira, an agent pays the vendors.",
   "scripts": {
     "dev": "next dev",

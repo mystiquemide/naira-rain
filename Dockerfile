@@ -1,5 +1,5 @@
 FROM node:22-slim
-RUN corepack enable
+RUN corepack enable && corepack prepare pnpm@10.28.0 --activate
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml ./
