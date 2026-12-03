@@ -3,6 +3,7 @@ import { StatusScreen } from "@/components/Status";
 import { copy, tidy, when } from "@/lib/copy";
 import { use, useEffect, useState } from "react";
 import { Qr } from "@/components/Qr";
+import { Chip, Eyebrow, Page, Stat, btn, row } from "@/components/ui";
 import { naira, short, useEvent, usd } from "@/components/useEvent";
 import { addressUrl, txUrl } from "@/lib/chain";
 
@@ -51,117 +52,115 @@ export default function Dashboard({ params }: { params: Promise<{ id: string }> 
         : `Active until ${when(data.session.expiry * 1000)}`;
 
   return (
-    <main className="mx-auto max-w-5xl px-5 py-8">
-      <p className="text-sm uppercase tracking-widest text-emerald-200/80">Celebrant dashboard</p>
-      <h1 className="text-4xl font-bold">{data.event.name}</h1>
-      <p className="mt-1 text-white/70">
-        {data.event.celebrantName} · {data.event.eventDate} · {data.event.status}
+    <Page>
+      <Eyebrow>CELEBRANT DASHBOARD</Eyebrow>
+      <h1 className="mt-2 font-display text-5xl font-[450] leading-tight">{data.event.name}</h1>
+      <p className="mt-2 text-graphite">
+        {data.event.celebrantName} · {data.event.eventDate} · <Chip>{data.event.status}</Chip>
       </p>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
-        <Stat label="Sprayed" value={`$${usd(data.totals.usdt)}`} sub={`${data.totals.count} sprays`} />
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <Stat label="Sprayed" value={`$${usd(data.totals.usdt)}`} sub={`${data.totals.count} ${data.totals.count === 1 ? "spray" : "sprays"}`} />
         <Stat label={`To naira (${data.event.nairaSharePct}%)`} value={`$${toNaira.toFixed(2)}`} sub="converted by the agent" />
         <Stat label="Kept in dollars" value={`$${(sprayedUsd - toNaira).toFixed(2)}`} sub="stays in your wallet" />
       </div>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-3">
-        <section className="space-y-6 md:col-span-2">
-          <div className="rounded-2xl bg-white/10 p-5">
-            <h2 className="text-xl font-semibold">
-              Vendors, {naira(paid)} of {naira(owed)} paid
-            </h2>
-            <ul className="mt-3 space-y-2">
+      <div className="mt-10 grid gap-8 md:grid-cols-3">
+        <section className="space-y-8 md:col-span-2">
+          <div>
+            <Eyebrow>
+              VENDORS · {naira(paid)} OF {naira(owed)} PAID
+            </Eyebrow>
+            <ul className="mt-3">
               {data.vendors.map((v) => (
-                <li key={v.id} className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-3">
+                <li key={v.id} className={row}>
                   <span>
-                    {v.name} <span className="text-sm text-white/70">{v.role} · {short(v.wallet)}</span>
+                    <span className="font-medium">{v.name}</span>{" "}
+                    <span className="text-sm text-steel">
+                      {v.role} · <span className="font-mono">{short(v.wallet)}</span>
+                    </span>
                   </span>
                   <span className="text-right">
                     {naira(v.amountNgn)}{" "}
                     {v.paidTx?.startsWith("0x") ? (
-                      <a className="ml-2 text-emerald-300 underline" href={txUrl(v.paidTx)} target="_blank" rel="noreferrer">
-                        paid
+                      <a className="ml-2 text-sm font-semibold text-net underline" href={txUrl(v.paidTx)} target="_blank" rel="noreferrer">
+                        ✓ paid
                       </a>
                     ) : (
-                      <span className="ml-2 text-white/70">{v.paidTx ? "paid" : "waiting"}</span>
+                      <span className="ml-2 text-sm text-steel">{v.paidTx ? "paid" : "waiting"}</span>
                     )}
                   </span>
                 </li>
               ))}
             </ul>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <div>
-                <label htmlFor="token" className="block text-sm text-white/80">{copy.tokenLabel}</label>
+
+            <div className="mt-4 rounded-lg bg-ice p-6">
+              <label htmlFor="token" className="block text-sm font-semibold">
+                {copy.tokenLabel}
+              </label>
+              <div className="mt-1 flex flex-wrap gap-3">
                 <input
                   id="token"
                   type="password"
                   value={token}
                   onChange={(e) => setToken(e.target.value)}
-                  className="mt-1 rounded-xl bg-white/10 px-4 py-3"
+                  className="min-w-0 flex-1 border border-edge bg-paper px-3 py-2 text-base font-medium"
                 />
-                <p className="mt-1 text-sm text-white/70">{copy.tokenHelp}</p>
+                <button disabled={busy || !token} onClick={settle} className={btn}>
+                  {copy.settleButton}
+                </button>
               </div>
-              <button
-                disabled={busy || !token}
-                onClick={settle}
-                className="rounded-xl bg-emerald-400 px-5 py-3 font-semibold text-emerald-950 disabled:opacity-50"
-              >
-                {copy.settleButton}
-              </button>
+              <p className="mt-2 text-sm text-steel">{copy.tokenHelp}</p>
+              <p className="mt-2 min-h-6 text-sm font-medium text-brown" role="status" aria-live="polite">
+                {note}
+              </p>
             </div>
-            <p className="mt-2 min-h-6 text-amber-200" role="status" aria-live="polite">{note}</p>
           </div>
 
-          <div className="rounded-2xl bg-white/10 p-5">
-            <h2 className="text-xl font-semibold">Agent</h2>
-            <p className="mt-1 text-white/70">Session: {sessionState}</p>
-            <p className="text-white/70">
-              It can only call USD₮, cNGN and the Textile reactor, within daily spend caps. You can revoke it in one
-              transaction from your Altana wallet.
+          <div className="rounded-lg bg-plum p-6 text-paper">
+            <Eyebrow light>AGENT</Eyebrow>
+            <p className="mt-2 font-display text-[21px] leading-snug">{sessionState}</p>
+            <p className="mt-2 text-sm text-paper/80">
+              It can only call USD₮, cNGN and the exchange, within daily spend caps. You can revoke it in one transaction from your Altana wallet.
             </p>
-            <p className="mt-2 text-sm">
+            <p className="mt-3 text-sm">
               Your wallet:{" "}
-              <a className="underline" href={addressUrl(data.event.wallet)} target="_blank" rel="noreferrer">
+              <a className="font-mono underline" href={addressUrl(data.event.wallet)} target="_blank" rel="noreferrer">
                 {short(data.event.wallet)}
               </a>{" "}
-              · <a className="underline" href={`/e/${id}/proof`}>Full agent log</a>
+              ·{" "}
+              <a className="underline" href={`/e/${id}/proof`}>
+                Full agent log
+              </a>
             </p>
-            <ul className="mt-3 space-y-1 text-sm">
+            <ul className="mt-4 space-y-1 border-t border-paper/20 pt-3 text-sm">
               {data.runs.slice(0, 5).map((r) => (
                 <li key={r.id}>
-                  <span className={r.status === "ok" ? "text-emerald-300" : "text-amber-200"}>
-                    {r.kind} {r.status}
+                  <span className={r.status === "ok" ? "text-mint" : "text-paper"}>
+                    {r.kind.replace("_", " ")} {r.status}
                   </span>{" "}
-                  <span className="text-white/70">{tidy(r.detail).slice(0, 90)}</span>
+                  <span className="text-paper/70">{tidy(r.detail).slice(0, 90)}</span>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <aside className="rounded-2xl bg-white/10 p-5 text-center">
-          <h2 className="text-xl font-semibold">Guests scan to spray</h2>
+        <aside className="self-start rounded-lg border border-rule p-6 text-center">
+          <Eyebrow>GUESTS SCAN TO SPRAY</Eyebrow>
           {origin && (
             <div className="mt-4 flex justify-center">
               <Qr value={link} />
             </div>
           )}
-          <p className="mt-3 break-all text-sm text-white/70">{link}</p>
+          <p className="mt-3 break-all font-mono text-xs text-steel">{link}</p>
           <p className="mt-3 text-sm">
-            <a className="underline" href={`/e/${id}/board`}>Open the live board</a>
+            <a className="font-semibold underline" href={`/e/${id}/board`}>
+              Open the live board
+            </a>
           </p>
         </aside>
       </div>
-    </main>
-  );
-}
-
-function Stat({ label, value, sub }: { label: string; value: string; sub: string }) {
-  return (
-    <div className="rounded-2xl bg-white/10 p-5">
-      <p className="text-sm text-white/70">{label}</p>
-      <p className="mt-1 text-3xl font-bold text-emerald-300">{value}</p>
-      <p className="text-sm text-white/70">{sub}</p>
-    </div>
+    </Page>
   );
 }

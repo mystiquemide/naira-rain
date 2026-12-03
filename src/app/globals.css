@@ -1,1 +1,44 @@
 @import "tailwindcss";
+
+@theme {
+  --color-paper: #ffffff;
+  --color-ink: #151515;
+  --color-graphite: #424242;
+  --color-steel: #706f6f;
+  --color-rule: #dcdcdc;
+  --color-edge: #cbcac8;
+  --color-ice: #f0f8f9;
+  --color-forest: #0c221d;
+  --color-plum: #543b4e;
+  --color-net: #29735c;
+  --color-mint: #bae0cf;
+  --color-brown: #7b5953;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv10" 1, "ss07" 1, "ss08" 1;
+}
+
+/* faint graph paper behind hero areas */
+.grid-paper {
+  background-image:
+    linear-gradient(to right, var(--color-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-net);
+  outline-offset: 2px;
+}

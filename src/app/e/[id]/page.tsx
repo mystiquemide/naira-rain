@@ -8,6 +8,7 @@ import { CELO_CHAIN_ID, TOKENS, txUrl } from "@/lib/chain";
 import { copy, explainWalletError, lowFunds, naira, usdFrom } from "@/lib/copy";
 import { usdtForNaira } from "@/lib/money";
 import { useEvent } from "@/components/useEvent";
+import { Eyebrow, Page, btn } from "@/components/ui";
 
 const PRESETS = [500, 1000, 2000, 5000, 10000];
 type Eth = EIP1193Provider & { isMiniPay?: boolean };
@@ -93,71 +94,78 @@ export default function Spray({ params }: { params: Promise<{ id: string }> }) {
 
   if (data.event.status === "done") {
     return (
-      <Shell>
-        <p className="text-sm uppercase tracking-widest text-emerald-200">{data.event.name}</p>
-        <h1 className="mt-1 text-3xl font-bold">{copy.ended}</h1>
-        <a className="mt-6 inline-block rounded-xl bg-emerald-400 px-5 py-3 font-semibold text-emerald-950" href={`/e/${id}/proof`}>
+      <Page narrow>
+        <Eyebrow>{data.event.name}</Eyebrow>
+        <h1 className="mt-2 font-display text-4xl font-[450] leading-tight">{copy.ended}</h1>
+        <a className={`${btn} mt-6`} href={`/e/${id}/proof`}>
           See the proof
         </a>
-      </Shell>
+      </Page>
     );
   }
 
   return (
-    <Shell>
-      <p className="text-sm uppercase tracking-widest text-emerald-200">{data.event.name}</p>
-      <h1 className="mt-1 text-4xl font-bold">Spray {data.event.celebrantName}</h1>
-      <p className="mt-2 text-white/80">
+    <Page narrow>
+      <Eyebrow>{data.event.name}</Eyebrow>
+      <h1 className="mt-2 font-display text-5xl font-[450] leading-[1.1]">Spray {data.event.celebrantName}</h1>
+      <p className="mt-3 text-base font-[360] text-graphite">
         Your dollars land as naira for the celebrant and pay the vendors. {data.totals.count} {data.totals.count === 1 ? "spray" : "sprays"} so far.
       </p>
 
       {state === "done" ? (
-        <div className="mt-8 rounded-2xl bg-white/10 p-5" role="status">
-          <p className="text-2xl font-semibold">Sprayed {naira(amount)}</p>
-          <p className="mt-1 text-white/80">{copy.sprayDone}</p>
-          <a className="mt-3 inline-block underline" href={txUrl(tx)} target="_blank" rel="noreferrer">
+        <div className="mt-8 rounded-lg bg-ice p-6" role="status">
+          <p className="font-display text-3xl font-[450]">Sprayed {naira(amount)}</p>
+          <p className="mt-2 text-base text-graphite">{copy.sprayDone}</p>
+          <a className="mt-3 inline-block text-sm font-semibold underline" href={txUrl(tx)} target="_blank" rel="noreferrer">
             {copy.viewOnCeloscan}
           </a>
-          <button className="mt-4 block w-full rounded-xl bg-emerald-400 py-3 font-semibold text-emerald-950" onClick={() => setState("idle")}>
+          <button className={`${btn} mt-5 w-full`} onClick={() => setState("idle")}>
             Spray again
           </button>
         </div>
       ) : (
-        <div className="mt-8 space-y-5">
+        <div className="mt-8 space-y-6">
           <div>
-            <label htmlFor="name" className="block text-sm text-white/80">
+            <label htmlFor="name" className="block text-sm font-semibold">
               {copy.nameLabel}
             </label>
             <input
               id="name"
-              className="mt-1 w-full rounded-xl bg-white/10 px-4 py-3 text-lg placeholder-white/50"
+              className="mt-1 w-full border border-edge bg-paper px-3 py-2 text-base font-medium placeholder:text-steel"
               placeholder="For example, Auntie Ngozi"
               value={name}
               maxLength={40}
               onChange={(e) => setName(e.target.value)}
             />
-            <p className="mt-1 text-sm text-white/70">{copy.nameHelp}</p>
+            <p className="mt-1 text-sm text-steel">{copy.nameHelp}</p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2" role="group" aria-label="Amount to spray">
-            {PRESETS.map((n) => (
-              <button
-                key={n}
-                aria-pressed={amount === n}
-                onClick={() => setAmount(n)}
-                className={`rounded-xl py-3 text-lg font-semibold ${amount === n ? "bg-emerald-400 text-emerald-950 ring-2 ring-white" : "bg-white/10"}`}
-              >
-                {amount === n ? "✓ " : ""}
-                {naira(n)}
-              </button>
-            ))}
+          <div>
+            <p className="text-sm font-semibold" id="amount-label">
+              Amount
+            </p>
+            <div className="mt-1 grid grid-cols-3 gap-2" role="group" aria-labelledby="amount-label">
+              {PRESETS.map((n) => (
+                <button
+                  key={n}
+                  aria-pressed={amount === n}
+                  onClick={() => setAmount(n)}
+                  className={`rounded-[2px] border py-3 text-base font-semibold ${
+                    amount === n ? "border-ink bg-ink text-paper" : "border-edge bg-paper text-ink hover:border-ink"
+                  }`}
+                >
+                  {amount === n ? "✓ " : ""}
+                  {naira(n)}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <p className="text-center text-white/80" aria-live="polite">
+          <p className="rounded-lg bg-ice p-4 text-sm text-graphite" aria-live="polite">
             {rateFailed ? (
               <>
                 {copy.rateFailed}{" "}
-                <button className="underline" onClick={loadRate}>
+                <button className="font-semibold underline" onClick={loadRate}>
                   Retry
                 </button>
               </>
@@ -168,25 +176,25 @@ export default function Spray({ params }: { params: Promise<{ id: string }> }) {
             )}
           </p>
 
-          <button
-            disabled={!price || state === "sending"}
-            onClick={spray}
-            className="w-full rounded-2xl bg-emerald-400 py-4 text-xl font-bold text-emerald-950 disabled:opacity-60"
-          >
-            {state === "sending" ? copy.waitingForWallet : `Spray ${naira(amount)}`}
-          </button>
-          <p className="min-h-6 text-center text-amber-200" role="alert">
-            {msg}
-          </p>
+          <div>
+            <button disabled={!price || state === "sending"} onClick={spray} className={`${btn} w-full py-3 text-lg`}>
+              {state === "sending" ? copy.waitingForWallet : `Spray ${naira(amount)}`}
+            </button>
+            <p className="mt-3 min-h-6 text-sm font-medium text-brown" role="alert">
+              {msg}
+            </p>
+          </div>
         </div>
       )}
-      <p className="mt-10 text-center text-sm text-white/70">
-        <a href={`/e/${id}/board`} className="underline">Live board</a> · <a href={`/e/${id}/proof`} className="underline">Proof</a>
+      <p className="mt-10 border-t border-rule pt-4 text-sm text-steel">
+        <a href={`/e/${id}/board`} className="underline">
+          Live board
+        </a>
+        {" · "}
+        <a href={`/e/${id}/proof`} className="underline">
+          Proof
+        </a>
       </p>
-    </Shell>
+    </Page>
   );
-}
-
-function Shell({ children }: { children: React.ReactNode }) {
-  return <main className="mx-auto max-w-md px-5 py-10">{children}</main>;
 }
