@@ -1,4 +1,6 @@
 "use client";
+import { StatusScreen } from "@/components/Status";
+import { copy } from "@/lib/copy";
 import { use, useEffect, useState } from "react";
 import { Qr } from "@/components/Qr";
 import { naira, short, useEvent, usd } from "@/components/useEvent";
@@ -24,15 +26,15 @@ export default function Dashboard({ params }: { params: Promise<{ id: string }> 
     const res = await fetch(`/api/events/${id}/settle`, { method: "POST", headers: { authorization: `Bearer ${token}` } });
     setNote(
       res.ok
-        ? "Settling. The agent converts and pays the vendors in about a minute."
+        ? copy.settleStarted
         : res.status === 401
-          ? "That admin token is wrong."
-          : "Could not start settling.",
+          ? copy.tokenBad
+          : copy.settleFailed,
     );
     setBusy(false);
   }
 
-  if (!data) return <main className="p-10 text-2xl">{error ?? "Loading"}</main>;
+  if (!data) return error ? <StatusScreen message={error} /> : <StatusScreen message={copy.loading} loading />;
 
   const link = `${origin}/e/${id}`;
   const sprayedUsd = Number(data.totals.usdt) / 1e6;
@@ -41,9 +43,9 @@ export default function Dashboard({ params }: { params: Promise<{ id: string }> 
   const paid = data.vendors.filter((v) => v.paidTx).reduce((s, v) => s + v.amountNgn, 0);
   const expired = data.session && data.session.expiry * 1000 < Date.now();
   const sessionState = !data.session
-    ? "No session yet"
+    ? copy.sessionMissing
     : data.session.revoked
-      ? "Revoked, the agent is stopped"
+      ? copy.sessionRevoked
       : expired
         ? "Expired"
         : `Active until ${new Date(data.session.expiry * 1000).toUTCString()}`;
@@ -72,7 +74,7 @@ export default function Dashboard({ params }: { params: Promise<{ id: string }> 
               {data.vendors.map((v) => (
                 <li key={v.id} className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-3">
                   <span>
-                    {v.name} <span className="text-sm text-white/50">{v.role} · {short(v.wallet)}</span>
+                    {v.name} <span className="text-sm text-white/70">{v.role} · {short(v.wallet)}</span>
                   </span>
                   <span className="text-right">
                     {naira(v.amountNgn)}{" "}
@@ -81,29 +83,33 @@ export default function Dashboard({ params }: { params: Promise<{ id: string }> 
                         paid
                       </a>
                     ) : (
-                      <span className="ml-2 text-white/50">{v.paidTx ? "paid" : "waiting"}</span>
+                      <span className="ml-2 text-white/70">{v.paidTx ? "paid" : "waiting"}</span>
                     )}
                   </span>
                 </li>
               ))}
             </ul>
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <input
-                type="password"
-                value={token}
-                onChange={(e) => setToken(e.target.value)}
-                placeholder="Admin token"
-                className="rounded-xl bg-white/10 px-4 py-3"
-              />
+              <div>
+                <label htmlFor="token" className="block text-sm text-white/80">{copy.tokenLabel}</label>
+                <input
+                  id="token"
+                  type="password"
+                  value={token}
+                  onChange={(e) => setToken(e.target.value)}
+                  className="mt-1 rounded-xl bg-white/10 px-4 py-3"
+                />
+                <p className="mt-1 text-sm text-white/70">{copy.tokenHelp}</p>
+              </div>
               <button
                 disabled={busy || !token}
                 onClick={settle}
                 className="rounded-xl bg-emerald-400 px-5 py-3 font-semibold text-emerald-950 disabled:opacity-50"
               >
-                Settle now
+                {copy.settleButton}
               </button>
             </div>
-            {note && <p className="mt-2 text-amber-200">{note}</p>}
+            <p className="mt-2 min-h-6 text-amber-200" role="status" aria-live="polite">{note}</p>
           </div>
 
           <div className="rounded-2xl bg-white/10 p-5">
@@ -126,7 +132,7 @@ export default function Dashboard({ params }: { params: Promise<{ id: string }> 
                   <span className={r.status === "ok" ? "text-emerald-300" : "text-amber-200"}>
                     {r.kind} {r.status}
                   </span>{" "}
-                  <span className="text-white/60">{r.detail.slice(0, 90)}</span>
+                  <span className="text-white/70">{r.detail.slice(0, 90)}</span>
                 </li>
               ))}
             </ul>
@@ -153,9 +159,9 @@ export default function Dashboard({ params }: { params: Promise<{ id: string }> 
 function Stat({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
     <div className="rounded-2xl bg-white/10 p-5">
-      <p className="text-sm text-white/60">{label}</p>
+      <p className="text-sm text-white/70">{label}</p>
       <p className="mt-1 text-3xl font-bold text-emerald-300">{value}</p>
-      <p className="text-sm text-white/50">{sub}</p>
+      <p className="text-sm text-white/70">{sub}</p>
     </div>
   );
 }

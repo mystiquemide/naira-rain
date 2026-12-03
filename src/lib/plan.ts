@@ -71,7 +71,7 @@ export function buildPlan(input: PlanInput): Plan {
   const convertUsdt = cappedByLiquidity ? cap : wanted;
 
   if (convertUsdt < TEXTILE.minSell) {
-    return empty(`Amount to convert is below Textile's $1 minimum`);
+    return empty(`Below the exchange's $1 minimum, so nothing was converted`);
   }
 
   // Conservative: assume the 2 bps taker fee comes out of what we receive

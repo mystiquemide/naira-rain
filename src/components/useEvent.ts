@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { copy } from "@/lib/copy";
 
 export type Spray = { id: string; txHash: string; fromWallet: string; amountUsdt: string; amountNgn: number | null; displayName: string; blockTime: string };
 export type Vendor = { id: string; name: string; role: string; wallet: string; amountNgn: number; paidTx: string | null };
@@ -22,11 +23,11 @@ export function useEvent(id: string, everyMs = 3000) {
     const load = async () => {
       try {
         const res = await fetch(`/api/events/${id}`, { cache: "no-store" });
-        if (res.status === 404) return void setError("Event not found");
+        if (res.status === 404) return void setError(copy.notFound);
         const body = (await res.json()) as EventView;
         if (!stop) setData(body);
       } catch {
-        if (!stop) setError("Can't reach the server, retrying");
+        if (!stop) setError(copy.offline);
       }
     };
     load();
@@ -40,5 +41,5 @@ export function useEvent(id: string, everyMs = 3000) {
 }
 
 export const usd = (atomic: string | bigint) => (Number(atomic) / 1e6).toFixed(2);
-export const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
+export { naira } from "@/lib/copy";
 export const short = (a: string) => `${a.slice(0, 6)}...${a.slice(-4)}`;

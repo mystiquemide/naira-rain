@@ -1,11 +1,13 @@
 "use client";
 import { use } from "react";
+import { StatusScreen } from "@/components/Status";
+import { copy } from "@/lib/copy";
 import { naira, short, useEvent, usd } from "@/components/useEvent";
 
 export default function Board({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { data, error } = useEvent(id, 2000);
-  if (!data) return <main className="p-10 text-2xl">{error ?? "Loading"}</main>;
+  if (!data) return error ? <StatusScreen message={error} /> : <StatusScreen message={copy.loading} loading />;
   const totalNgn = data.sprays.reduce((s, x) => s + (x.amountNgn ?? 0), 0);
   const paid = data.vendors.filter((v) => v.paidTx).length;
 
@@ -26,10 +28,10 @@ export default function Board({ params }: { params: Promise<{ id: string }> }) {
         <section className="md:col-span-2">
           <h2 className="mb-3 text-xl font-semibold">Sprays</h2>
           <ul className="space-y-2">
-            {data.sprays.length === 0 && <li className="text-white/60">Waiting for the first spray</li>}
+            {data.sprays.length === 0 && <li className="text-white/70">{copy.boardEmpty}</li>}
             {data.sprays.slice(0, 30).map((s) => (
               <li key={s.id} className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-3 text-lg">
-                <span>{s.displayName} <span className="text-sm text-white/50">{short(s.fromWallet)}</span></span>
+                <span>{s.displayName} <span className="text-sm text-white/70">{short(s.fromWallet)}</span></span>
                 <span className="font-semibold">{s.amountNgn ? naira(s.amountNgn) : `$${usd(s.amountUsdt)}`}</span>
               </li>
             ))}
@@ -41,7 +43,7 @@ export default function Board({ params }: { params: Promise<{ id: string }> }) {
             {data.vendors.map((v) => (
               <li key={v.id} className="rounded-xl bg-white/10 px-4 py-3">
                 <div className="flex justify-between"><span>{v.name}</span><span>{naira(v.amountNgn)}</span></div>
-                <p className={`text-sm ${v.paidTx ? "text-emerald-300" : "text-white/50"}`}>{v.paidTx ? "Paid by the agent" : "Waiting"}</p>
+                <p className={`text-sm ${v.paidTx ? "text-emerald-300" : "text-white/70"}`}>{v.paidTx ? copy.vendorPaid : copy.vendorUnpaid}</p>
               </li>
             ))}
           </ul>

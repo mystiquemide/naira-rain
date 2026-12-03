@@ -8,6 +8,7 @@ import { CELO_CHAIN_ID, TEXTILE, TOKENS } from "../lib/chain";
 import { buildPlan, checkPolicy, type Policy, type Vendor } from "../lib/plan";
 import { decrypt } from "./crypto";
 import { getRate } from "./rate";
+import { naira, nairaFrom, usdFrom } from "../lib/copy";
 
 const TEXTILE_TIMEOUT_MS = 75_000;
 
@@ -43,7 +44,7 @@ export async function settleEvent(db: Db, pub: PublicClient, eventId: string): P
   const [ev] = await db.select().from(schema.events).where(eq(schema.events.id, eventId));
   if (!ev) throw new Error(`Unknown event ${eventId}`);
   const [row] = await db.select().from(schema.sessions).where(eq(schema.sessions.eventId, eventId));
-  if (!row || row.revokedAt) return void (await log(db, eventId, "error", "failed", "No active session: the celebrant has not granted one, or revoked it"));
+  if (!row || row.revokedAt) return void (await log(db, eventId, "error", "failed", "The agent can't act. The host hasn't set it up, or switched it off."));
 
   const wallet = ev.wallet as `0x${string}`;
   const vendorRows = await db.select().from(schema.vendors).where(eq(schema.vendors.eventId, eventId));
@@ -76,7 +77,7 @@ export async function settleEvent(db: Db, pub: PublicClient, eventId: string): P
     const live = await getRate(true);
     const chunk = wantConvert < live.availableSell ? wantConvert : live.availableSell;
     if (chunk < TEXTILE.minSell) {
-      await log(db, eventId, "convert", "skipped", `Textile depth is ${chunk} atomic USD₮, below its $1 floor, stopping`);
+      await log(db, eventId, "convert", "skipped", `The exchange can only take ${usdFrom(chunk)} right now, below its $1 minimum. The agent will try again later.`);
       break;
     }
     const req = await textile("/rfq/request", {
@@ -89,23 +90,25 @@ export async function settleEvent(db: Db, pub: PublicClient, eventId: string): P
     });
     const d = req.json?.data;
     if (req.status !== 200 || d?.status !== "quoted") {
-      await log(db, eventId, "convert", "failed", `Textile ${req.status}: ${JSON.stringify(req.json).slice(0, 300)}`);
+      console.error(`[textile ${eventId}] ${req.status} ${JSON.stringify(req.json).slice(0, 300)}`);
+      await log(db, eventId, "convert", "failed", "The exchange didn't give a price. The agent will try again.");
       break;
     }
     const calls = [d.transactions.approval, d.transactions.swap].filter(Boolean) as { to: `0x${string}`; data: `0x${string}`; value?: string }[];
     const verdict = checkPolicy(calls.map((c) => ({ to: c.to })), policy, now());
     if (!verdict.ok) {
-      await log(db, eventId, "policy_block", "failed", verdict.reason);
+      console.warn(`[policy ${eventId}] ${verdict.reason}`);
+      await log(db, eventId, "policy_block", "failed", "Blocked: the session's limits don't allow that, so the agent didn't do it.");
       break;
     }
     const res = await client.execute({ session, calls: calls.map((c) => ({ to: c.to, data: c.data, value: c.value ? BigInt(c.value) : 0n })) });
     if (res.status !== "CONFIRMED") {
-      await log(db, eventId, "convert", "failed", `Session execute ${res.status}`);
+      await log(db, eventId, "convert", "failed", "The swap didn't confirm. The agent will try again.");
       break;
     }
     const hash = (res as { transactionHash?: string }).transactionHash;
     if (hash) await textile(`/rfq/${d.rfqId}/submit`, { txHash: hash }, d.claimToken);
-    await log(db, eventId, "convert", "ok", `Sold ${chunk} atomic USD₮ for ${d.quote.buyAmount} atomic cNGN`, hash);
+    await log(db, eventId, "convert", "ok", `Sold ${usdFrom(chunk)} for ${nairaFrom(d.quote.buyAmount)}`, hash);
     wantConvert -= chunk;
   }
 
@@ -115,24 +118,25 @@ export async function settleEvent(db: Db, pub: PublicClient, eventId: string): P
   for (const v of unpaidRows) {
     const owed = BigInt(v.amountNgn) * 1_000_000n;
     if (owed > available) {
-      await log(db, eventId, "payout", "skipped", `${v.name} is owed N${v.amountNgn} but only ${available} atomic cNGN is left`);
+      await log(db, eventId, "payout", "skipped", `${v.name} needs ${naira(v.amountNgn)} but only ${nairaFrom(available)} is left. More sprays will cover it.`);
       continue;
     }
     const call = transfer(v.wallet as `0x${string}`, owed);
     const verdict = checkPolicy([{ to: call.to, recipient: v.wallet as `0x${string}` }], policy, now());
     if (!verdict.ok) {
-      await log(db, eventId, "policy_block", "failed", verdict.reason);
+      console.warn(`[policy ${eventId}] ${verdict.reason}`);
+      await log(db, eventId, "policy_block", "failed", "Blocked: the session's limits don't allow that, so the agent didn't do it.");
       continue;
     }
     const res = await client.execute({ session, calls: call });
     if (res.status !== "CONFIRMED") {
-      await log(db, eventId, "payout", "failed", `${v.name}: session execute ${res.status}`);
+      await log(db, eventId, "payout", "failed", `The payment to ${v.name} didn't confirm. The agent will try again.`);
       continue;
     }
     const hash = (res as { transactionHash?: string }).transactionHash ?? null;
     await db.update(schema.vendors).set({ paidTx: hash ?? "confirmed" }).where(eq(schema.vendors.id, v.id));
     available -= owed;
-    await log(db, eventId, "payout", "ok", `Paid ${v.name} N${v.amountNgn}`, hash ?? undefined);
+    await log(db, eventId, "payout", "ok", `Paid ${v.name} ${naira(v.amountNgn)}`, hash ?? undefined);
   }
 
   const remaining = (await db.select().from(schema.vendors).where(eq(schema.vendors.eventId, eventId))).filter((v) => !v.paidTx);
