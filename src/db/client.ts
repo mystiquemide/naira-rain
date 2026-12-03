@@ -23,7 +23,7 @@ async function open(): Promise<Db> {
   if (url) {
     const pool = new Pool({
       connectionString: url,
-      ssl: url.includes("localhost") ? undefined : { rejectUnauthorized: false },
+      ssl: process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: false } : undefined,
       max: 5,
     });
     const db = drizzlePg(pool, { schema });
