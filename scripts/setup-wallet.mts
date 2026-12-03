@@ -24,7 +24,7 @@ async function main() {
       name: "Naira Rain",
       description:
         "Agent that converts dollars sprayed at Nigerian parties into naira and pays the vendors, inside a spend-capped, revocable session.",
-      endpoint: process.env.PUBLIC_APP_URL ?? "https://github.com/mystiquemide/celo-agent-hack",
+      endpoint: process.env.PUBLIC_APP_URL ?? "https://github.com/mystiquemide/naira-rain",
     },
   });
   const signer = signerFromPrivateKey(need("AGENT_OPERATOR_PRIVATE_KEY") as `0x${string}`);

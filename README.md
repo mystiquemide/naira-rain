@@ -2,7 +2,7 @@
 
 Guests spray USD₮ at a Nigerian party from MiniPay. The celebrant gets naira, and an agent pays the DJ and MC from a spend-capped session the celebrant can switch off. Built on Celo mainnet.
 
-Live: https://nairarain.vps2.midelabs.xyz
+Live: https://nairarain.midelabs.xyz
 
 ## Contents
 
@@ -12,10 +12,10 @@ Live: https://nairarain.vps2.midelabs.xyz
 
 | Step | Open | You should see |
 |---|---|---|
-| 1 | [/agent](https://nairarain.vps2.midelabs.xyz/agent) | Agent #10223, its wallet, the Loops tag, and every agent transaction marked tagged (read back from the chain) |
-| 2 | [A finished party, proof page](https://nairarain.vps2.midelabs.xyz/e/1e3062f3/proof) | Spray, two Textile conversions, two vendor payouts, each linked to Celoscan |
-| 3 | [Same party, live board](https://nairarain.vps2.midelabs.xyz/e/1e3062f3/board) | The guest spray and both vendors marked paid |
-| 4 | [/spray](https://nairarain.vps2.midelabs.xyz/spray) | The open demo party. Needs a Celo wallet or MiniPay with USD₮ |
+| 1 | [/agent](https://nairarain.midelabs.xyz/agent) | Agent #10223, its wallet, the Loops tag, and every agent transaction marked tagged (read back from the chain) |
+| 2 | [A finished party, proof page](https://nairarain.midelabs.xyz/e/1e3062f3/proof) | Spray, two Textile conversions, two vendor payouts, each linked to Celoscan |
+| 3 | [Same party, live board](https://nairarain.midelabs.xyz/e/1e3062f3/board) | The guest spray and both vendors marked paid |
+| 4 | [/spray](https://nairarain.midelabs.xyz/spray) | The open demo party. Needs a Celo wallet or MiniPay with USD₮ |
 
 ## How it works
 
@@ -40,7 +40,7 @@ Tracks: Stablecoin Corridors and Altana Smart Agentic Wallets.
 |---|---|
 | Tagged Textile FX conversion in the product flow | 3 conversions, all tagged ([proof](#onchain-proof)) |
 | Local stablecoin payments to a recipient | 6 cNGN payouts totalling ₦6,000, all tagged. Recipient is the builder's own address, see [limits](#honest-limits) |
-| ERC-8004 identity | Agent #10223, linked on [/agent](https://nairarain.vps2.midelabs.xyz/agent) |
+| ERC-8004 identity | Agent #10223, linked on [/agent](https://nairarain.midelabs.xyz/agent) |
 | Non-custodial wallet under a session key (cap, allowlist, expiry) | Altana session, expires 7 Dec 2026 08:38 UTC |
 | Tagged onchain activity | 9 agent transactions plus guest sprays, verified with `@celo/attribution-tags` |
 | Named user with a real job | A celebrant who needs naira and vendors paid after the party |
