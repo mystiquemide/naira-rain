@@ -12,6 +12,10 @@ export const events = pgTable("events", {
   wallet: text("wallet").notNull(),
   nairaSharePct: integer("naira_share_pct").notNull().default(60),
   status: text("status").notNull().default("setup"), // setup | live | settling | done
+  /** Last block the indexer has fully read for this event's wallet */
+  indexedBlock: bigint("indexed_block", { mode: "bigint" }),
+  /** Block the event was created at, where indexing starts */
+  startBlock: bigint("start_block", { mode: "bigint" }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -80,5 +84,7 @@ export const sessions = pgTable("sessions", {
   /** AES-GCM encrypted serialized Altana session */
   encrypted: text("encrypted").notNull(),
   expiry: integer("expiry").notNull(),
+  /** AES-GCM encrypted Textile takerProof JSON (nonce, issuedAt, signature, nonceSecret) */
+  encryptedProof: text("encrypted_proof"),
   revokedAt: timestamp("revoked_at", { withTimezone: true }),
 });

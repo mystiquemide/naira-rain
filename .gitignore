@@ -7,3 +7,5 @@ next-env.d.ts
 .session-*.json
 .keys/
 .session-*.key
+AGENTS.md
+CLAUDE.md
