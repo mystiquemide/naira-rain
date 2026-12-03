@@ -10,7 +10,7 @@ function need(name: string): string {
 
 async function main() {
   const pk = need("AGENT_OPERATOR_PRIVATE_KEY") as `0x${string}`;
-  const client = createClient({ chains: [CELO], appCode: "naira_rain" });
+  const client = createClient({ chains: [CELO], appCode: [need("ATTRIBUTION_CODE"), "naira_rain"] });
   const signer = signerFromPrivateKey(pk);
 
   const wallet = await client.createWallet({ signer });
