@@ -7,6 +7,8 @@ const steps = [
   { tag: "03 PAY", title: "Vendors get paid", body: "The DJ and the MC are paid in cNGN straight from the agent. Each payment is a transaction anyone can open on Celoscan." },
 ];
 
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   const demo = process.env.DEMO_EVENT_ID;
   return (

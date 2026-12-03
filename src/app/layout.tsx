@@ -9,6 +9,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["500"], variable: "--font-plex-mono" });
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Naira Rain",
   description: "Spray dollars at the party. The celebrant gets naira, an agent pays the vendors.",
