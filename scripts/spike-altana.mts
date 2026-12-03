@@ -29,6 +29,7 @@ async function main() {
       ],
     },
     expiry: Math.floor(Date.now() / 1000) + 60 * 60 * 24,
+    feeToken: process.env.FEE_TOKEN as `0x${string}` | undefined,
   });
   console.log("grant quote:", JSON.stringify(quote, (_, v) => (typeof v === "bigint" ? v.toString() : v), 2));
   void ALTANA;
