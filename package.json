@@ -13,7 +13,6 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:push": "drizzle-kit push",
-    "agent:register": "tsx scripts/register-agent.ts",
     "spike:attribution": "tsx scripts/spike-attribution.mts",
     "spike:altana": "tsx scripts/spike-altana.mts",
     "spike:textile": "tsx scripts/spike-textile.mts"
