@@ -9,6 +9,8 @@ export const btn =
   "inline-flex items-center justify-center rounded-[2px] border border-ink bg-ink px-4 py-2 text-base font-semibold text-paper hover:bg-graphite disabled:cursor-not-allowed disabled:opacity-50";
 export const btnSm =
   "inline-flex items-center justify-center rounded-[2px] border border-ink bg-ink px-3 py-1.5 text-sm font-semibold text-paper hover:bg-graphite disabled:cursor-not-allowed disabled:opacity-50";
+export const btnOutlineSm =
+  "inline-flex items-center justify-center rounded border border-ink bg-paper px-2 py-1 text-sm font-semibold text-ink hover:bg-ice";
 export const btnOutline =
   "inline-flex items-center justify-center rounded-[2px] border border-ink bg-paper px-4 py-2 text-base font-semibold text-ink hover:bg-ice";
 
@@ -18,7 +20,7 @@ export function Page({ children, narrow }: { children: ReactNode; narrow?: boole
 
 export function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-lg border border-rule bg-paper p-6">
+    <div className="rounded-lg border border-edge bg-paper p-6">
       <p className="text-sm text-steel">{label}</p>
       <p className="mt-1 font-display text-4xl font-[450] leading-tight text-ink">{value}</p>
       {sub && <p className="mt-1 text-sm text-steel">{sub}</p>}

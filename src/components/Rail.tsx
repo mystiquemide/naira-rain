@@ -33,10 +33,10 @@ export function Rail() {
         <Chip x={770} y={74} w={150} label="DJ · cNGN" />
         <Chip x={770} y={144} w={150} label="MC · cNGN" />
         <Chip x={770} y={214} w={150} label="Kept · USD₮" />
-        <text x={265} y={150} textAnchor="middle" fill="#7b5953" style={mono}>
+        <text x={265} y={190} textAnchor="middle" fill="#7b5953" style={mono}>
           USD₮
         </text>
-        <text x={585} y={150} textAnchor="middle" fill="#7b5953" style={mono}>
+        <text x={695} y={190} textAnchor="middle" fill="#7b5953" style={mono}>
           Textile FX
         </text>
       </svg>

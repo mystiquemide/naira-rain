@@ -1,5 +1,5 @@
 import { Rail } from "@/components/Rail";
-import { Eyebrow, btn, btnOutline } from "@/components/ui";
+import { Eyebrow, btn, btnOutline, btnSm } from "@/components/ui";
 
 const steps = [
   { tag: "01 SPRAY", title: "Guests send dollars", body: "Scan the QR code, pick an amount in naira, confirm in MiniPay. The guest pays in USD₮ and sees their name on the board." },
@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <section className="grid-paper border-b border-rule">
-        <div className="mx-auto max-w-[1200px] px-5 pb-10 pt-14 text-center sm:pt-20">
+        <div className="mx-auto max-w-[1200px] px-5 pb-12 pt-20 text-center sm:pt-[152px]">
           <h1 className="mx-auto max-w-3xl font-display text-5xl font-[450] leading-[1.1] sm:text-[71px]">Spray dollars. Pay the party in naira.</h1>
           <p className="mx-auto mt-5 max-w-xl text-base font-[360] text-ink/80">
             Guests spray USD₮ from MiniPay. The celebrant gets naira, and an agent pays the DJ and MC from a spend-capped session the celebrant can switch off.
@@ -50,6 +50,18 @@ export default function Home() {
               <p className="mt-2 text-base font-[360] text-graphite">{s.body}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1200px] px-5 pb-12">
+        <div className="flex flex-col gap-6 rounded-lg bg-ice p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <p className="whitespace-nowrap font-display text-5xl font-[450] leading-none sm:text-[56px]">Agent #10223</p>
+          <p className="max-w-md text-base font-[360] text-graphite">
+            Registered on the ERC-8004 identity registry on Celo. Every transaction the agent sends carries the hackathon tag, and the agent page reads it back from the chain.
+          </p>
+          <a className={`${btnSm} shrink-0 self-start sm:self-center`} href="/agent">
+            See every transaction
+          </a>
         </div>
       </section>
 
