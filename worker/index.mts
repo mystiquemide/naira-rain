@@ -16,7 +16,7 @@ async function main() {
 
   for (;;) {
     try {
-      const events = await db.select().from(schema.events);
+      const events = await db.select().from(schema.events).where(eq(schema.events.mode, "live"));
       const rate = await getRate().catch(() => undefined);
       for (const ev of events) {
         if (ev.status === "done") continue;

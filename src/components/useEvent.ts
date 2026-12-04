@@ -6,7 +6,7 @@ export type Spray = { id: string; txHash: string; fromWallet: string; amountUsdt
 export type Vendor = { id: string; name: string; role: string; wallet: string; amountNgn: number; paidTx: string | null };
 export type Run = { id: string; kind: string; status: string; detail: string; txHash: string | null; createdAt: string };
 export type EventView = {
-  event: { id: string; name: string; celebrantName: string; eventDate: string; wallet: string; nairaSharePct: number; status: string };
+  event: { id: string; name: string; celebrantName: string; eventDate: string; wallet: string; nairaSharePct: number; status: string; mode: string };
   vendors: Vendor[];
   sprays: Spray[];
   runs: Run[];

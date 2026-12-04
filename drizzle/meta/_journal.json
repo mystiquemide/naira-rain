@@ -8,6 +8,13 @@
       "when": 1796288334808,
       "tag": "0000_material_brood",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796401699788,
+      "tag": "0001_practice_mode",
+      "breakpoints": true
     }
   ]
 }

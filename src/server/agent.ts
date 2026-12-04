@@ -1,4 +1,4 @@
-import { desc, eq, isNotNull, sql } from "drizzle-orm";
+import { and, desc, eq, isNotNull, sql } from "drizzle-orm";
 import { verifyTx } from "@celo/attribution-tags";
 import type { Db } from "../db/client";
 import { schema } from "../db/client";
@@ -42,7 +42,7 @@ export async function agentView(db: Db) {
     })
     .from(schema.agentRuns)
     .innerJoin(schema.events, eq(schema.events.id, schema.agentRuns.eventId))
-    .where(isNotNull(schema.agentRuns.txHash))
+    .where(and(isNotNull(schema.agentRuns.txHash), eq(schema.events.mode, "live")))
     .orderBy(desc(schema.agentRuns.createdAt))
     .limit(40);
 
@@ -56,8 +56,11 @@ export async function agentView(db: Db) {
   const [paid] = await db
     .select({ count: sql<number>`count(*)::int`, ngn: sql<number>`coalesce(sum(${schema.vendors.amountNgn}), 0)::int` })
     .from(schema.vendors)
-    .where(isNotNull(schema.vendors.paidTx));
-  const [sprays] = await db.select({ count: sql<number>`count(*)::int`, usdt: sql<string>`coalesce(sum(${schema.sprays.amountUsdt}), 0)::text` }).from(schema.sprays);
+    .innerJoin(schema.events, eq(schema.events.id, schema.vendors.eventId))
+    .where(and(isNotNull(schema.vendors.paidTx), eq(schema.events.mode, "live")));
+  const [sprays] = await db.select({ count: sql<number>`count(*)::int`, usdt: sql<string>`coalesce(sum(${schema.sprays.amountUsdt}), 0)::text` }).from(schema.sprays)
+    .innerJoin(schema.events, eq(schema.events.id, schema.sprays.eventId))
+    .where(eq(schema.events.mode, "live"));
 
   return {
     agent: AGENT,

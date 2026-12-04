@@ -99,6 +99,7 @@ export async function eventView(db: Db, id: string) {
       wallet: ev.wallet,
       nairaSharePct: ev.nairaSharePct,
       status: ev.status,
+      mode: ev.mode,
     },
     vendors,
     sprays,

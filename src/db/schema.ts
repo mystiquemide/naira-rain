@@ -12,6 +12,8 @@ export const events = pgTable("events", {
   wallet: text("wallet").notNull(),
   nairaSharePct: integer("naira_share_pct").notNull().default(60),
   status: text("status").notNull().default("setup"), // setup | live | settling | done
+  /** live parties move real money. practice parties are simulated and never touch the chain. */
+  mode: text("mode").notNull().default("live"), // live | practice
   /** Last block the indexer has fully read for this event's wallet */
   indexedBlock: bigint("indexed_block", { mode: "bigint" }),
   /** Block the event was created at, where indexing starts */

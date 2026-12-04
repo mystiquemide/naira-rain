@@ -18,10 +18,11 @@ The celebrant is the user. Their job is simple: receive the money from the night
 
 | Step | Open | You should see |
 |---|---|---|
-| 1 | [/agent](https://nairarain.midelabs.xyz/agent) | Agent #10223, its wallet, the Loops tag, and every agent transaction marked tagged (read back from the chain) |
-| 2 | [A finished party, proof page](https://nairarain.midelabs.xyz/e/1e3062f3/proof) | Spray, two Textile conversions, two vendor payouts, each linked to Celoscan |
-| 3 | [Same party, live board](https://nairarain.midelabs.xyz/e/1e3062f3/board) | The guest spray and both vendors marked paid |
-| 4 | [/spray](https://nairarain.midelabs.xyz/spray) | The open demo party. Needs a Celo wallet or MiniPay with USD₮ |
+| 1 | [/try](https://nairarain.midelabs.xyz/try) | Enter your own party and vendors, spray anything up to ₦1,000,000, then run the agent. It uses today's live Textile rate and depth, and moves no money |
+| 2 | [/agent](https://nairarain.midelabs.xyz/agent) | Agent #10223, its wallet, the Loops tag, and every agent transaction marked tagged (read back from the chain) |
+| 3 | [A finished party, proof page](https://nairarain.midelabs.xyz/e/1e3062f3/proof) | Spray, two Textile conversions, two vendor payouts, each linked to Celoscan |
+| 4 | [Same party, live board](https://nairarain.midelabs.xyz/e/1e3062f3/board) | The guest spray and both vendors marked paid |
+| 5 | [/spray](https://nairarain.midelabs.xyz/spray) | The open mainnet party. Needs a Celo wallet or MiniPay with USD₮ |
 
 ## How it works
 
@@ -129,6 +130,7 @@ Agent wallet: [0xE04De30EBb6fb4C6Dc22F6EF58Ee0e8Dd14EFa98](https://celoscan.io/a
 ## Honest limits
 
 - The demo celebrant wallet is the agent wallet, and the vendor wallets are the builder's own address. No recipient outside the team has been paid yet.
+- The try-it flow is a practice mode. It runs the agent's real plan at the live rate, but a party made by a visitor can't be paid onchain, because the agent can only spend from sessions its own wallet owns. A real self-serve party needs a celebrant-owned Altana session, which isn't built.
 - No real party has run on it yet. The activity above is demo parties at cent scale, funded by the builder.
 - The agent works from the whole wallet balance, so converted totals can be larger than the sprays shown.
 - An Altana session can't restrict who receives a payment onchain. The vendor allowlist is enforced by the agent before it signs.

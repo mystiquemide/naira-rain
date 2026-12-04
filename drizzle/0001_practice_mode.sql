@@ -1,0 +1,1 @@
+ALTER TABLE "events" ADD COLUMN "mode" text DEFAULT 'live' NOT NULL;

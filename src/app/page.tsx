@@ -11,7 +11,6 @@ const steps = [
 export const dynamic = "force-dynamic";
 
 export default function Home() {
-  const demo = process.env.DEMO_EVENT_ID;
   return (
     <>
       <section className="grid-paper border-b border-rule">
@@ -21,20 +20,12 @@ export default function Home() {
             Guests spray USD₮ from MiniPay. The celebrant gets naira, and an agent pays the DJ and MC from a spend-capped session the celebrant can switch off.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            {demo ? (
-              <>
-                <a className={btn} href="/spray">
-                  Spray at the demo
-                </a>
-                <a className={btnOutline} href="/board">
-                  Live board
-                </a>
-              </>
-            ) : (
-              <a className={btn} href="/agent">
-                See the agent
-              </a>
-            )}
+            <a className={btn} href="/try">
+              Try it with your own party
+            </a>
+            <a className={btnOutline} href="/agent">
+              See the agent
+            </a>
           </div>
           <div className="mx-auto mt-12 max-w-4xl bg-paper/80">
             <Rail />
