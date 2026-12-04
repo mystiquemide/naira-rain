@@ -149,4 +149,4 @@ pnpm test && pnpm build
 pnpm start & pnpm worker
 ```
 
-Without `DATABASE_URL` the app uses an in-memory database. `scripts/prepare-event.mts <base url> <vendor wallet> [DJ naira] [MC naira]` creates a party and stores an agent session.
+MIT licensed. Without `DATABASE_URL` the app uses an in-memory database. `scripts/prepare-event.mts <base url> <vendor wallet> [DJ naira] [MC naira]` creates a party and stores an agent session.
