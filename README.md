@@ -26,14 +26,32 @@ The celebrant is the user. Their job is simple: receive the money from the night
 
 ## How it works
 
-```
-Guest (MiniPay, USD₮) --> celebrant wallet --> worker indexes the transfer --> live board
-                                  |
-              settle: agent sells the naira share on Textile FX (USD₮ -> cNGN)
-                                  |
-              agent pays DJ and MC in cNGN, inside the Altana session limits
-                                  |
-              the rest stays in dollars, every step logged with a Celoscan link
+```mermaid
+flowchart TB
+  G["Guest in MiniPay"]
+
+  subgraph Celo["Celo mainnet"]
+    W["Celebrant wallet<br/>Altana smart wallet"]
+    X["Textile FX<br/>USD₮ to cNGN"]
+    V["Vendor wallets<br/>DJ and MC"]
+  end
+
+  subgraph Server["Naira Rain server"]
+    APP["Next.js app<br/>spray, board, dashboard, proof, agent"]
+    DB[("Postgres")]
+    I["Indexer<br/>reads transfers every 4s"]
+    S["Settle engine<br/>plan, policy check, sign"]
+  end
+
+  G -->|"1. sprays USD₮, tagged"| W
+  G -->|"opens"| APP
+  APP <--> DB
+  W -->|"2. transfer events"| I
+  I --> DB
+  DB --> S
+  S -->|"3. sell naira share"| X
+  X -->|"cNGN"| W
+  S -->|"4. pay vendors"| V
 ```
 
 1. The celebrant creates a party, picks the naira share, lists vendors and grants the agent an Altana session.
