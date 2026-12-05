@@ -20,6 +20,17 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   serverExternalPackages: ["pg"],
+  // One canonical domain, so link previews and search results don't split
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "nairarain.vps2.midelabs.xyz" }],
+        destination: "https://nairarain.midelabs.xyz/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     if (!prod) return [];
     return [

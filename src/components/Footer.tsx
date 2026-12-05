@@ -30,6 +30,11 @@ export function Footer() {
                 Source code on GitHub
               </a>
             </li>
+            <li>
+              <a className="hover:text-paper" href="https://github.com/mystiquemide/naira-rain/issues" target="_blank" rel="noreferrer">
+                Contact and issues
+              </a>
+            </li>
           </ul>
         </div>
         <div>
