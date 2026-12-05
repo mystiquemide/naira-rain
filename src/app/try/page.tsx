@@ -21,6 +21,16 @@ export default function Try() {
   const [err, setErr] = useState("");
 
   const setV = (i: number, patch: Partial<V>) => setVendors((vs) => vs.map((v, j) => (j === i ? { ...v, ...patch } : v)));
+  const sample = () => {
+    setParty("Tolu's 30th");
+    setCelebrant("Tolu Adeyemi");
+    setDate("2026-12-12");
+    setPct(60);
+    setVendors([
+      { name: "DJ Kobi", role: "DJ", amount: 150000 },
+      { name: "MC Bimbo", role: "MC", amount: 80000 },
+    ]);
+  };
   const total = vendors.reduce((s, v) => s + v.amount, 0);
 
   async function start(e: React.FormEvent) {
@@ -58,7 +68,11 @@ export default function Try() {
         Put in your details and spray any amount up to {naira(MAX)}. The agent works out what to convert and who to pay at today's live rate. It's a practice run, so no money moves.
       </p>
 
-      <form onSubmit={start} className="mt-8 space-y-6">
+      <button type="button" className={`${btnOutlineSm} mt-5`} onClick={sample}>
+        Fill in a sample party
+      </button>
+
+      <form onSubmit={start} className="mt-6 space-y-6">
         <div>
           <label htmlFor="party" className="block text-sm font-semibold">Party name</label>
           <input id="party" required maxLength={80} className={inputCls} placeholder="For example, Tolu's 30th" value={party} onChange={(e) => setParty(e.target.value)} />
@@ -69,7 +83,7 @@ export default function Try() {
         </div>
         <div>
           <label htmlFor="date" className="block text-sm font-semibold">Date</label>
-          <input id="date" required maxLength={40} className={inputCls} placeholder="12 Dec 2026" value={date} onChange={(e) => setDate(e.target.value)} />
+          <input id="date" type="date" required className={inputCls} value={date} onChange={(e) => setDate(e.target.value)} />
         </div>
         <div>
           <label htmlFor="pct" className="block text-sm font-semibold">Share kept as naira: {pct}%</label>
@@ -108,6 +122,7 @@ export default function Try() {
         <button className={`${btn} w-full`} disabled={busy}>
           {busy ? "Starting your party" : "Start the party"}
         </button>
+        <p className="text-sm text-steel">Next you get a party page where you spray any amount as different guests, then run the agent to see who gets paid.</p>
       </form>
     </Page>
   );

@@ -1,5 +1,7 @@
 import { LogoMark } from "@/components/Logo";
-import { ERC8004 } from "@/lib/chain";
+import { ERC8004, addressUrl } from "@/lib/chain";
+
+const AGENT_WALLET = "0xE04De30EBb6fb4C6Dc22F6EF58Ee0e8Dd14EFa98";
 
 export function Footer() {
   return (
@@ -14,8 +16,18 @@ export function Footer() {
           <p className="text-sm font-semibold">Product</p>
           <ul className="mt-2 space-y-1 text-sm font-[330] text-paper/60">
             <li>
+              <a className="hover:text-paper" href="/try">
+                Try it
+              </a>
+            </li>
+            <li>
               <a className="hover:text-paper" href="/agent">
                 The agent
+              </a>
+            </li>
+            <li>
+              <a className="hover:text-paper" href="https://github.com/mystiquemide/naira-rain" target="_blank" rel="noreferrer">
+                Source code on GitHub
               </a>
             </li>
           </ul>
@@ -26,6 +38,11 @@ export function Footer() {
             <li>
               <a className="hover:text-paper" href={`https://celoscan.io/token/${ERC8004.identity}?a=10223`} target="_blank" rel="noreferrer">
                 Agent identity #10223
+              </a>
+            </li>
+            <li>
+              <a className="hover:text-paper" href={addressUrl(AGENT_WALLET)} target="_blank" rel="noreferrer">
+                Agent wallet
               </a>
             </li>
             <li>Celo mainnet</li>
